@@ -1,0 +1,17 @@
+@reference "tailwindcss";
+
+.fc-keycap {
+  @apply cursor-pointer border border-transparent px-4 py-[11px] transition-[transform,box-shadow] duration-[120ms];
+  background: var(--fc-color);
+  color: var(--fc-text);
+  border-radius: var(--fc-radius);
+  box-shadow: 0 var(--fc-depth) 0 color-mix(in srgb, var(--fc-color) 45%, black);
+  font: inherit;
+}
+.fc-keycap:hover:not(:disabled) { @apply -translate-y-0.5; }
+.fc-keycap:active:not(:disabled) { transform: translateY(var(--fc-depth)); box-shadow: none; }
+.fc-keycap:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.fc-keycap:disabled { @apply cursor-not-allowed opacity-55; }
+@media (prefers-reduced-motion: reduce) {
+  .fc-keycap { transition: none; }
+}

@@ -1,0 +1,18 @@
+.fc-keycap {
+  background: var(--fc-color);
+  color: var(--fc-text);
+  border: 1px solid transparent;
+  border-radius: var(--fc-radius);
+  box-shadow: 0 var(--fc-depth) 0 color-mix(in srgb, var(--fc-color) 45%, black);
+  padding: 11px 16px;
+  cursor: pointer;
+  font: inherit;
+  transition: transform .12s, box-shadow .12s;
+}
+.fc-keycap:hover:not(:disabled) { transform: translateY(-2px); }
+.fc-keycap:active:not(:disabled) { transform: translateY(var(--fc-depth)); box-shadow: none; }
+.fc-keycap:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.fc-keycap:disabled { opacity: .55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .fc-keycap { transition: none; }
+}
