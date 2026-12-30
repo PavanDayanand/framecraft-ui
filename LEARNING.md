@@ -12,7 +12,7 @@ In React DevTools, inspect the button during the change. Then put a breakpoint o
 
 Open the homepage in a production preview. In Chrome DevTools Performance, record five seconds with the hero visible and another five seconds with motion paused. Compare scripting time, frame activity, and long tasks under the same viewport and CPU throttling settings. Repeat after scrolling the hero offscreen.
 
-Read `src/PixelScene.jsx`. The effect owns the animation frame, observer, and visibility listener and cleans them up. The drawing buffer and current phase don't belong in React state. A target of 24 updates per second limits drawing frequency. The canvas remains low resolution and CSS scales it up.
+Read `src/PixelScene.jsx`. The effect owns the animation frame, observer, and visibility listener and cleans them up. The 320 × 154 drawing buffer and current phase don't belong in React state. A target of 24 updates per second limits drawing frequency. The canvas remains low resolution and CSS scales it up.
 
 For React render measurements, use React DevTools Profiler in the development server. Record a label change and a theme change separately. The label should update the workbench, while switching themes affects both the workbench and hero. Development Strict Mode can repeat effect setup, so use the production preview for browser timing.
 
@@ -29,3 +29,10 @@ If an install fails, open the registry URL directly and check the status, the re
 ## Initial verification
 
 The first production Vite build reported about 73 kB gzip JavaScript and 1.8 kB gzip CSS. These are bundle sizes, not browser timings. Browser checks covered navigation, editing a label, theme persistence across pages, a variant-specific prompt, and loading both files in the Source selector. Full consumer install and deployment are separate verification steps.
+
+
+## 4. Compare two stateful previews
+
+On Switchboard Select, change the publication status with the keyboard. Observe how the preview receives a controlled value, while the copied snippet uses `defaultValue` to set the consumer app’s initial choice. Put a breakpoint in the shared setter and compare that interaction with adjusting the Step Meter slider. Inspect the meter’s updated `aria-valuenow` in the accessibility tree.
+
+**Checkpoint.** Explain why the component settings are local to the workbench and why theme is shared. Add one control by changing the preview definition, then verify both the live component and the copied props change.
