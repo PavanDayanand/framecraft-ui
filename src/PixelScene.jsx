@@ -6,7 +6,6 @@ const palettes={
 };
 
 const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 
 function createRenderer(canvas, theme) {
   const ctx = canvas.getContext('2d')
@@ -14,16 +13,20 @@ function createRenderer(canvas, theme) {
   const pixels = ctx.createImageData(width,height)
   function render(t){
     for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-      const u=(x-79)/72,v=(y-57)/54;
-      const ridge=Math.sin(u*3.8+t)*.19+Math.cos(u*7-t*.7)*.05;
-      const plane=v-ridge;
-      const wave=Math.sin(19*plane+4*u*u-t*3)*.48+.52;
-      const moon=Math.hypot(u+.28-Math.sin(t*.5)*.1,(v+.27)*.97);
-      const ring=Math.abs(Math.hypot(u-.21,v+.12)-.69);
-      let level=plane>.02? .7+wave*(2.3+(1-Math.min(1,Math.abs(u)))*1.2): .2;
-      if(moon<.28)level=4.5+Math.sin(v*25+t)*.5;
-      if(ring<.017)level+=2.6;
-      if((x*37+y*17)%233===0)level+=1.7;
+      const u = (x - width * .69) / (width * .34)
+      const v = (y - height * .51) / (height * .55)
+      const floor = v - .17 - .10 * Math.sin(u * 4 + t * .38)
+      const wave = .5 + .5 * Math.sin(floor * 33 - t * 2.2 + u * u * 7)
+      const crystal = Math.abs(u + .03) * .81 + Math.abs(v + .17)
+      const orbit = Math.hypot(u * .85, (v + .03 + u * .21) * 2.65)
+      let level = floor > 0 ? .55 + wave * 2.3 + Math.max(0, 1.15 - Math.abs(u)) : .15
+      if (crystal < .49) {
+        level = (u > -.03 ? 2.1 : 4.05) + .62 * Math.sin((u + v) * 16 - t)
+        if (crystal > .465) level += .8
+      }
+      if (Math.abs(orbit - 1.01) < .023 && (crystal > .49 || v > 0)) level = 4.35 + .55 * Math.sin(u * 4 - t)
+      if ((x * 37 + y * 17) % 347 === 0 && floor < 0 && crystal > .52) level += 2.2
+      level *= Math.max(.26, Math.min(1, 1.25 + u * .8))
       const shade=palettes[theme][Math.max(0,Math.min(5,Math.floor(level+bayer[(y%4)*4+x%4]/16)))];
       const i=(y*width+x)*4;
       pixels.data.set(shade,i);pixels.data[i+3]=255;
@@ -78,7 +81,7 @@ export function PixelScene({ theme }) {
   }, [theme, playing])
 
   return <figure className="scene">
-    <canvas ref={canvas} width={160} height={118} role="img" aria-label="Dithered terrain and orbiting light" />
+    <canvas ref={canvas} width={320} height={154} role="img" aria-label="A dithered crystal suspended over a rippling grid" />
     <button type="button" onClick={() => setPlaying(current => !current)}>
       {playing ? 'Pause motion' : 'Play motion'}
     </button>

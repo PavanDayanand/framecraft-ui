@@ -20,3 +20,18 @@ pre{overflow-wrap:anywhere}
 .docs ol{padding-left:20px;line-height:1.7;margin-bottom:24px}
 .stage button{max-width:90%;overflow-wrap:anywhere}
 .key:disabled{opacity:.55;cursor:not-allowed}
+
+.hero{position:relative;display:flex;min-height:clamp(570px,76vh,800px);max-width:none;isolation:isolate;overflow:hidden;padding-inline:max(clamp(24px,6vw,96px),calc((100vw - 1120px)/2))}
+.hero>div{position:relative;z-index:1;max-width:600px}
+.hero h1{font-size:clamp(52px,7.4vw,112px);letter-spacing:-.062em;color:#fff}
+.hero p{color:#e4def0;max-width:410px}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#110d1af7 0%,#110d1ac2 25%,#110d1a1a 68%);pointer-events:none}
+.hero .scene{position:absolute;inset:0;z-index:-2;margin:0;padding:0;transform:none;background:#110d1a;border:0}
+.hero .scene canvas{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.hero .scene button{bottom:22px;right:24px}
+:root[data-theme=mono] .hero::after{background:linear-gradient(90deg,#101010fa 0%,#101010bd 25%,#10101015 68%)}
+@media(max-width:720px){
+  .hero{align-items:flex-end;min-height:670px;padding-bottom:100px}
+  .hero::after,:root[data-theme=mono] .hero::after{background:linear-gradient(0deg,#111018 8%,#11101855 65%,transparent)}
+  .hero .scene canvas{object-position:64% center}
+}
