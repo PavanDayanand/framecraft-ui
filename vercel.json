@@ -1,0 +1,8 @@
+{
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/components", "destination": "/index.html" },
+    { "source": "/components/:slug", "destination": "/index.html" },
+    { "source": "/docs", "destination": "/index.html" }
+  ]
+}
