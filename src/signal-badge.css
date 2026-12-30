@@ -1,0 +1,19 @@
+.fc-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .45rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--fc-signal-color) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fc-signal-color) 14%, Canvas);
+  color: CanvasText;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+.fc-signal-dot { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--fc-signal-color); }
+@keyframes fc-signal-pulse {
+  50% { box-shadow: 0 0 0 .27rem color-mix(in srgb, var(--fc-signal-color) 25%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fc-signal-dot[data-pulsing=true] { animation: fc-signal-pulse 1.8s ease-in-out infinite; }
+}

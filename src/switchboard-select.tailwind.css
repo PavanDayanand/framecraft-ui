@@ -1,0 +1,13 @@
+@reference "tailwindcss";
+
+.fc-switchboard { @apply grid gap-[.45rem]; width: min(16rem, 85%); font: inherit; }
+.fc-switchboard select {
+  font: inherit;
+  padding: .72rem .9rem;
+  color: CanvasText;
+  background: Canvas;
+  border: 1px solid var(--fc-select-color);
+  border-radius: .4rem;
+}
+.fc-switchboard select:focus-visible { outline: 2px solid var(--fc-select-color); outline-offset: 3px; }
+.fc-switchboard select:disabled { opacity: .55; }

@@ -1,0 +1,11 @@
+@reference "tailwindcss";
+
+.fc-steps { display: grid; width: min(24rem, 85%); gap: .5rem; }
+.fc-steps-label { display: flex; justify-content: space-between; gap: .5rem; overflow-wrap: anywhere; }
+.fc-steps-track { @apply flex gap-1; }
+.fc-steps-track span {
+  flex: 1;
+  height: .8rem;
+  border-radius: .15rem;
+  background: linear-gradient(90deg, var(--fc-steps-color) var(--fc-step-fill), color-mix(in srgb, CanvasText 17%, Canvas) var(--fc-step-fill));
+}
