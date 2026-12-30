@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { PixelScene } from './PixelScene'
 import { catalog } from './catalog.mjs'
 import { previews } from './previews'
+import { PreviewStage } from './PreviewStage'
+import { WorkbenchControls } from './WorkbenchControls'
 import './site.css'
 
 const themeKey = 'framecraft-theme'
@@ -24,6 +26,9 @@ function Workbench({ theme, component }) {
   const [styling, setStyling] = useState('css')
   const [tab, setTab] = useState('Usage')
   const [status, setStatus] = useState('')
+  const [paused, setPaused] = useState(false)
+  const [version, setVersion] = useState(0)
+  const [editCount, setEditCount] = useState(0)
   const [source, setSource] = useState(null)
   const [fileIndex, setFileIndex] = useState(0)
   const [sourceError, setSourceError] = useState('')
@@ -62,6 +67,7 @@ function Workbench({ theme, component }) {
   function set(key, value) {
     setStatus('')
     setSettings(previous => ({ ...previous, [key]: value }))
+    setEditCount(count => count + 1)
   }
   function selectVariant(update, value) {
     setSourceError('')
@@ -82,22 +88,31 @@ function Workbench({ theme, component }) {
   return <section className="wrap workbench" id="playground">
     <h2>{component.name}</h2>
     <p>{component.description}</p>
-    <div className="panel">
-      <div className="panelbar row"><strong>Live preview</strong><button className="key" onClick={() => { setSettings({}); setStatus('') }}>Reset</button></div>
-      <div className="grid">
-        <div className="stage"><Component {...previewProps} {...(component.slug === featured.slug ? { onClick: () => setStatus('Preview button pressed.') } : {})} /></div>
-        <div className="controls">
-          <label>Label<input value={settings.label ?? preview.defaults.label} maxLength={48} onChange={event => set('label', event.target.value)} /></label>
-          <label>Color<input type="color" value={values.color} onChange={event => set('color', event.target.value)} /></label>
-          {preview.options && <label>Selected option<select value={values.selection} onChange={event => set('selection', event.target.value)}>
-            {preview.options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-          </select></label>}
-          {preview.ranges?.map(({ name, label, min, max, unit }) => <label key={name}>{label} · {values[name]}{unit}
-            <input type="range" min={min} max={max} value={values[name]} onChange={event => set(name, Number(event.target.value))} />
-          </label>)}
-          {preview.checks?.map(name => <label className="check" key={name}><input type="checkbox" checked={values[name]} onChange={event => set(name, event.target.checked)} />{name === 'pulsing' ? 'Pulse animation' : 'Disabled'}</label>)}
-        </div>
-      </div>
+    <div className="panel" id="preview">
+      <PreviewStage
+        example={preview.example}
+        render={mode => <Component {...previewProps} {...(mode !== 'mini' && component.slug === featured.slug
+          ? { onClick: () => setStatus('Preview button pressed.') } : {})} />}
+        editCount={editCount}
+        paused={paused}
+        onPause={() => setPaused(current => !current)}
+        onReplay={() => { setPaused(false); setVersion(current => current + 1) }}
+        onReset={() => {
+          setSettings({})
+          setStatus('Controls reset.')
+          setEditCount(count => count + 1)
+        }}
+        version={version}
+      />
+      <WorkbenchControls preview={preview} values={values} set={set}
+        update={name => event => set(name, event.target.value)}
+        applyPreset={preset => {
+          setSettings(preset)
+          setStatus('')
+          setEditCount(count => count + 1)
+          setVersion(current => current + 1)
+        }}
+      />
       <div className="panelbar"><nav aria-label="Export view">{['Usage', 'Source', 'Install', 'Prompt'].map(name =>
         <button className="key" key={name} aria-pressed={name === tab} onClick={() => { setTab(name); setStatus(''); setSourceError('') }}>{name}</button>)}</nav></div>
       <div className="exports">

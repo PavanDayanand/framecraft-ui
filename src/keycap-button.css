@@ -1,17 +1,39 @@
 .fc-keycap {
+  --fc-edge: color-mix(in srgb, var(--fc-color) 48%, black);
+  --fc-shadow-y: var(--fc-depth);
   background: var(--fc-color);
   color: var(--fc-text);
   border: 1px solid transparent;
   border-radius: var(--fc-radius);
-  box-shadow: 0 var(--fc-depth) 0 color-mix(in srgb, var(--fc-color) 45%, black);
+  box-shadow: 0 var(--fc-shadow-y) 0 var(--fc-edge), inset 0 1px 0 #fff3;
   padding: 11px 16px;
   cursor: pointer;
   font: inherit;
-  transition: transform .12s, box-shadow .12s;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  transition: transform var(--fc-duration) cubic-bezier(.22,.8,.3,1.2), box-shadow var(--fc-duration) ease, filter var(--fc-duration) ease;
 }
-.fc-keycap:hover:not(:disabled) { transform: translateY(-2px); }
-.fc-keycap:active:not(:disabled) { transform: translateY(var(--fc-depth)); box-shadow: none; }
-.fc-keycap:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.fc-keycap[data-material=satin] {
+  background: linear-gradient(168deg, #ffffff1a, transparent 55%, #0000000e), var(--fc-color);
+}
+.fc-keycap[data-material=outline] { color: CanvasText; background: Canvas; border-color: var(--fc-color); }
+.fc-keycap[data-size=small] { padding: 7px 12px; }
+.fc-keycap[data-size=large] { padding: 15px 23px; }
+@media (hover: hover) {
+  .fc-keycap:hover:not(:disabled) {
+    transform: translateY(calc(-1 * var(--fc-lift)));
+    --fc-shadow-y: calc(var(--fc-depth) + var(--fc-lift));
+    filter: brightness(1.05);
+  }
+}
+.fc-keycap:active:not(:disabled) {
+  transform: translateY(var(--fc-depth));
+  --fc-shadow-y: 0px;
+  filter: none;
+  transition-duration: calc(var(--fc-duration) / 2);
+}
+.fc-keycap:focus-visible { outline: 2px solid var(--fc-color); outline-offset: 5px; }
 .fc-keycap:disabled { opacity: .55; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   .fc-keycap { transition: none; }

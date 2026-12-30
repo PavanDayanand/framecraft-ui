@@ -1,11 +1,28 @@
 @reference "tailwindcss";
 
-.fc-steps { display: grid; width: min(24rem, 85%); gap: .5rem; }
+.fc-steps { display: grid; width: min(100%, 26rem); gap: .65rem; }
 .fc-steps-label { display: flex; justify-content: space-between; gap: .5rem; overflow-wrap: anywhere; }
-.fc-steps-track { @apply flex gap-1; }
+.fc-steps-label span { font-variant-numeric: tabular-nums; }
+.fc-steps-track { @apply flex; gap: var(--fc-steps-gap); }
 .fc-steps-track span {
   flex: 1;
-  height: .8rem;
-  border-radius: .15rem;
-  background: linear-gradient(90deg, var(--fc-steps-color) var(--fc-step-fill), color-mix(in srgb, CanvasText 17%, Canvas) var(--fc-step-fill));
+  min-width: 0;
+  height: var(--fc-steps-height);
+  border-radius: .18rem;
+  overflow: hidden;
+  background: color-mix(in srgb, CanvasText 17%, Canvas);
+}
+.fc-steps-track span::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--fc-steps-color);
+  transform: scaleX(var(--fc-step-fill));
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fc-steps-track span::after {
+    transition: transform var(--fc-steps-duration) cubic-bezier(.2,.75,.25,1) var(--fc-step-delay);
+    @starting-style { transform: scaleX(0); }
+  }
 }

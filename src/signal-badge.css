@@ -1,19 +1,38 @@
 .fc-signal {
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
-  padding: .45rem .8rem;
+  gap: .65rem;
+  padding: .48rem .82rem;
   border: 1px solid color-mix(in srgb, var(--fc-signal-color) 60%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--fc-signal-color) 14%, Canvas);
   color: CanvasText;
-  max-width: 90%;
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
-.fc-signal-dot { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--fc-signal-color); }
-@keyframes fc-signal-pulse {
-  50% { box-shadow: 0 0 0 .27rem color-mix(in srgb, var(--fc-signal-color) 25%, transparent); }
+.fc-signal[data-tone=outline] { background: Canvas; }
+.fc-signal-dot {
+  position: relative;
+  flex: none;
+  width: var(--fc-signal-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fc-signal-color);
 }
+.fc-signal-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--fc-signal-color);
+  border-radius: inherit;
+  opacity: 0;
+}
+@keyframes fc-signal-ripple {
+  0% { opacity: .75; transform: scale(1); }
+  72%, 100% { opacity: 0; transform: scale(2.5); }
+}
+@keyframes fc-signal-breathe { 50% { opacity: .52; transform: scale(.7); } }
 @media (prefers-reduced-motion: no-preference) {
-  .fc-signal-dot[data-pulsing=true] { animation: fc-signal-pulse 1.8s ease-in-out infinite; }
+  .fc-signal-dot[data-pulse=ripple]::after { animation: fc-signal-ripple var(--fc-signal-period) cubic-bezier(.2,.65,.35,1) infinite; }
+  .fc-signal-dot[data-pulse=breathe] { animation: fc-signal-breathe var(--fc-signal-period) ease-in-out infinite; }
 }
