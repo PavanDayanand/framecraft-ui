@@ -36,3 +36,11 @@ The first production Vite build reported about 73 kB gzip JavaScript and 1.8 kB 
 On Switchboard Select, change the publication status with the keyboard. Observe how the preview receives a controlled value, while the copied snippet uses `defaultValue` to set the consumer app’s initial choice. Put a breakpoint in the shared setter and compare that interaction with adjusting the Step Meter slider. Inspect the meter’s updated `aria-valuenow` in the accessibility tree.
 
 **Checkpoint.** Explain why the component settings are local to the workbench and why theme is shared. Add one control by changing the preview definition, then verify both the live component and the copied props change.
+
+## 5. Separate preview motion from component motion
+
+Open a component page and switch from Standalone to In context, then change from Desktop to Mobile. Inspect the preview frame in DevTools and the container query on the example panel. The preview tools should change the demo without adding viewport props to the copied component.
+
+Scroll past the main preview, then adjust a slider. Compare the main and floating previews in React DevTools. Change the settings and watch both reflect the same state. Use Back to demo to return, then use Replay and inspect what remounts. Toggle reduced motion in the browser and verify that decorative entrances, pulse loops, and transitions stop.
+
+**Checkpoint.** Record a Chrome Performance trace while changing the Step Meter. Inspect its transform transitions and compare an active preview with a paused one. Explain why the live mini preview is inert and why it shares workbench props.
